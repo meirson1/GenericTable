@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 export default function EditableCell({ value, type, options, onChange }) {
 
@@ -36,7 +36,7 @@ export default function EditableCell({ value, type, options, onChange }) {
         }
     }, [value, isEditing]);
 
-  const commit = () => {
+  const commit = () => {//save changes
     let newValue = draft;
 
     if (type === "number") {
@@ -55,6 +55,10 @@ export default function EditableCell({ value, type, options, onChange }) {
     setIsEditing(false);
   };
 
+  const handleKeyDown = useCallback((e) => { 
+    setDraft(e.target.value);
+  },[]);
+
   if (!isEditing) {//display mode
     return (
       <div
@@ -72,7 +76,7 @@ export default function EditableCell({ value, type, options, onChange }) {
     <input
       autoFocus
       value={draft}
-      onChange={(e) => setDraft(e.target.value)}
+      onChange={handleKeyDown}
       onBlur={commit}
       onKeyDown={(e) => {
         if (e.key === "Enter") commit();
